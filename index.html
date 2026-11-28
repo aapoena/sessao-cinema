@@ -101,7 +101,7 @@ footer a{color:var(--mute)}
     <select id="ordem" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="nota">Maiores notas</option><option value="az">Ordem alfabética</option></select>
   </div>
   <div id="lista"></div>
-  <footer><a href="#editar" id="areaDono">Área do dono</a></footer>
+  <footer id="rodape" class="hide"><a href="#" id="areaDono">Sair da área do dono</a></footer>
 </div>
 
 <script>
@@ -118,7 +118,7 @@ async function init(){
   if(!Array.isArray(publicados))publicados=[];
   const r=editando?ler():null;
   filmes=norm(Array.isArray(r)?r:publicados);
-  if(editando){$('#editor').classList.remove('hide');$('#areaDono').textContent='Sair da área do dono';$('#areaDono').href=location.pathname+'#';
+  if(editando){$('#editor').classList.remove('hide');$('#rodape').classList.remove('hide');
     if(Array.isArray(r)&&JSON.stringify(r)!==localStorage.getItem('pubOk'))$('#pub').classList.remove('hide');
     $('#fData').value=hoje();aplicaLista();}
   render();
