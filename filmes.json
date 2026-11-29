@@ -1,5 +1,27 @@
 [
   {
+    "id": "mx142tdf",
+    "titulo": "Sorria",
+    "ano": "2022",
+    "poster": "https://image.tmdb.org/t/p/w342/3LfJ1kQZv6OX687rJMOAMzFJlc9.jpg",
+    "status": "visto",
+    "tmdbId": 882598,
+    "streaming": [
+      "Netflix",
+      "Disney Plus",
+      "Paramount+ Amazon Channel",
+      "Netflix Standard with Ads",
+      "Universal+ Amazon Channel"
+    ],
+    "generos": [
+      "Mistério",
+      "Terror"
+    ],
+    "nota": 5,
+    "data": "2026-11-29",
+    "resenha": "Atuação boa, história desconexa. Um bom filme para quem tem medo de um terror realmente pesado."
+  },
+  {
     "id": "mx1rn7j4",
     "titulo": "A Ligação",
     "ano": "2020",
@@ -424,28 +446,6 @@
     "generos": [
       "Mistério",
       "Suspense",
-      "Terror"
-    ],
-    "nota": 0,
-    "data": "",
-    "resenha": ""
-  },
-  {
-    "id": "mx142tdf",
-    "titulo": "Sorria",
-    "ano": "2022",
-    "poster": "https://image.tmdb.org/t/p/w342/3LfJ1kQZv6OX687rJMOAMzFJlc9.jpg",
-    "status": "quero",
-    "tmdbId": 882598,
-    "streaming": [
-      "Netflix",
-      "Disney Plus",
-      "Paramount+ Amazon Channel",
-      "Netflix Standard with Ads",
-      "Universal+ Amazon Channel"
-    ],
-    "generos": [
-      "Mistério",
       "Terror"
     ],
     "nota": 0,
