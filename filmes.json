@@ -1,5 +1,25 @@
 [
   {
+    "id": "mx1rklyt",
+    "titulo": "Sorria 2",
+    "ano": "2024",
+    "poster": "https://image.tmdb.org/t/p/w342/ypHiYvSJmHIyRDRiosZuE595uir.jpg",
+    "status": "quero",
+    "tmdbId": 1100782,
+    "streaming": [
+      "Paramount Plus",
+      "Paramount+ Amazon Channel",
+      "Paramount Plus Premium"
+    ],
+    "generos": [
+      "Mistério",
+      "Terror"
+    ],
+    "nota": 0,
+    "data": "",
+    "resenha": ""
+  },
+  {
     "id": "mx1rjz19",
     "titulo": "O Exorcismo de Emily Rose",
     "ano": "2005",
