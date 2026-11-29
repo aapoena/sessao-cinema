@@ -57,6 +57,11 @@ button.del{border-color:var(--pink);color:var(--pink)}
 .chips input:focus-visible+span{box-shadow:0 0 0 2px rgba(194,77,255,.5),0 0 16px rgba(194,77,255,.5)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .tags span{font-size:.8rem;padding:1px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.row{display:flex;gap:8px}.row input{flex:1;width:auto}
+.ach{display:flex;gap:10px;align-items:center;text-align:left;width:100%;margin-top:6px;box-shadow:none}
+.ach img{width:34px;height:51px;object-fit:cover;border-radius:4px}
+.ach small{display:block;color:var(--mute)}
+.credito{color:var(--mute);margin:0 0 6px}
 .banner{background:rgba(255,77,225,.12);border:1px solid var(--pink);border-radius:10px;padding:12px;margin:14px 0}
 .hide{display:none}
 footer{margin-top:40px;text-align:center;font-size:.85rem}
@@ -72,6 +77,9 @@ footer a{color:var(--mute)}
 
   <div id="editor" class="editor hide">
     <h2 id="formTitle">Adicionar filme</h2>
+    <label for="tBusca">Preencher automaticamente (busca no TMDB)</label>
+    <div class="row"><input id="tBusca" placeholder="Digite o nome do filme"><button type="button" id="tBuscar">Buscar</button></div>
+    <p id="tInfo" role="status" style="margin:6px 0 0;color:var(--mute)"></p><div id="tRes"></div>
     <label for="fLista">Onde adicionar</label>
     <select id="fLista"><option value="visto">Vistos</option><option value="quero">Para ver</option></select>
     <label for="fTitulo">Título</label><input id="fTitulo">
@@ -98,6 +106,7 @@ footer a{color:var(--mute)}
       <summary>Conexão com o GitHub (fazer uma vez)</summary>
       <label for="gRepo">Repositório (usuario/nome)</label><input id="gRepo" autocomplete="off">
       <label for="gToken">Token de acesso</label><input id="gToken" type="password" autocomplete="off">
+      <label for="gTmdb">Chave do TMDB (para buscar filmes automaticamente)</label><input id="gTmdb" type="password" autocomplete="off">
       <div class="acts"><button id="gSalvar">Salvar conexão</button></div>
     </details>
   </div>
@@ -112,7 +121,7 @@ footer a{color:var(--mute)}
     <select id="ordem" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="nota">Maiores notas</option><option value="az">Ordem alfabética</option></select>
   </div>
   <div id="lista"></div>
-  <footer id="rodape" class="hide"><a href="#" id="areaDono">Sair da área do dono</a></footer>
+  <footer><p class="credito">Este site usa a API do TMDB, mas não é endossado nem certificado por ele. Onde assistir: JustWatch.</p><a href="#" id="areaDono" class="hide">Sair da área do dono</a></footer>
 </div>
 
 <script>
@@ -129,7 +138,7 @@ async function init(){
   if(!Array.isArray(publicados))publicados=[];
   const r=editando?ler():null;
   filmes=norm(Array.isArray(r)?r:publicados);
-  if(editando){$('#editor').classList.remove('hide');$('#rodape').classList.remove('hide');
+  if(editando){$('#editor').classList.remove('hide');$('#areaDono').classList.remove('hide');
     if(Array.isArray(r)&&JSON.stringify(r)!==localStorage.getItem('pubOk'))$('#pub').classList.remove('hide');
     $('#fData').value=hoje();aplicaLista();}
   render();
@@ -163,10 +172,12 @@ function render(){
       <h3>${esc(f.titulo)}</h3>
       <div class="meta">${[f.ano,visto&&f.data?'visto em '+dataBR(f.data):''].filter(Boolean).map(esc).join(', ')}</div>
       ${(f.generos||[]).length?`<div class="tags">${f.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}
+      ${(f.streaming||[]).length?`<div class="meta">Onde assistir: ${f.streaming.map(esc).join(', ')}</div>`:''}
       ${visto?estrelas(+f.nota||0)+`<p class="rev ${longa?'cut':''}">${esc(f.resenha)}</p>`:''}
       <div class="acts">
         ${longa&&visto?'<button class="sm" data-a="mais">Ler resenha completa</button>':''}
         ${editando&&!visto?'<button class="sm pri" data-a="visto">Marcar como visto</button>':''}
+        ${editando&&f.tmdbId?'<button class="sm" data-a="stream">Atualizar onde assistir</button>':''}
         ${editando?'<button class="sm" data-a="edit">Editar</button><button class="sm del" data-a="del">Excluir</button>':''}
       </div>
     </div></article>`}).join(''):`<p class="empty">${filmes.some(f=>f.status===aba)?'Nenhum filme encontrado para essa busca.':aba==='visto'?'Ainda não há filmes por aqui.':'A fila está vazia.'}</p>`;
@@ -175,7 +186,7 @@ $('#busca').oninput=render;$('#ordem').onchange=render;$('#filtroGen').onchange=
 $('#tVisto').onclick=()=>{aba='visto';render()};
 $('#tQuero').onclick=()=>{aba='quero';render()};
 
-const GENEROS=['Ação','Animação','Aventura','Biografia','Comédia','Crime','Documentário','Drama','Fantasia','Faroeste','Ficção científica','Guerra','Musical','Mistério','Romance','Suspense','Terror'];
+const GENEROS=['Ação','Animação','Aventura','Biografia','Comédia','Crime','Documentário','Drama','Família','Fantasia','Faroeste','Ficção científica','Guerra','Musical','Mistério','Romance','Suspense','Terror'];
 $('#fGeneros').innerHTML=GENEROS.map(g=>`<label><input type="checkbox" value="${g}"><span>${g}</span></label>`).join('');
 const marcaGeneros=l=>document.querySelectorAll('#fGeneros input').forEach(i=>i.checked=l.includes(i.value));
 function aplicaLista(){$('#camposVisto').classList.toggle('hide',$('#fLista').value!=='visto')}
@@ -183,27 +194,28 @@ $('#fLista').onchange=aplicaLista;
 
 function abreForm(f,titulo){
   editId=f.id;$('#fLista').value=f.status;$('#fTitulo').value=f.titulo;$('#fAno').value=f.ano||'';$('#fPoster').value=f.poster||'';
-  $('#fNota').value=f.nota||5;$('#fData').value=f.data||hoje();$('#fResenha').value=f.resenha||'';marcaGeneros(f.generos||[]);
+  $('#fNota').value=f.nota||5;$('#fData').value=f.data||hoje();$('#fResenha').value=f.resenha||'';marcaGeneros(f.generos||[]);tmdbSel=f.tmdbId||null;streamSel=f.streaming||[];
   $('#formTitle').textContent=titulo;$('#cancelar').classList.remove('hide');aplicaLista();
   $('#editor').scrollIntoView({behavior:'smooth'});
 }
-$('#lista').addEventListener('click',e=>{
+$('#lista').addEventListener('click',async e=>{
   const a=e.target.dataset.a;if(!a)return;
   const card=e.target.closest('.card'),f=filmes.find(x=>x.id===card.dataset.id);
   if(a==='mais'){const r=card.querySelector('.rev');r.classList.toggle('cut');e.target.textContent=r.classList.contains('cut')?'Ler resenha completa':'Mostrar menos'}
   if(a==='del'&&confirm(`Excluir "${f.titulo}"?`)){filmes=filmes.filter(x=>x!==f);alterou()}
   if(a==='edit')abreForm(f,'Editar filme');
+  if(a==='stream'){e.target.textContent='Atualizando...';try{f.streaming=await provedores(f.tmdbId);alterou()}catch(x){alert(x.message);render()}}
   if(a==='visto')abreForm({...f,status:'visto'},'Marcar como visto: escreva sua resenha');
 });
 
 function limpar(){editId=null;['fTitulo','fAno','fPoster','fResenha'].forEach(i=>$('#'+i).value='');$('#fNota').value='5';$('#fData').value=hoje();
-  marcaGeneros([]);$('#fLista').value=aba;$('#formTitle').textContent='Adicionar filme';$('#cancelar').classList.add('hide');aplicaLista()}
+  tmdbSel=null;streamSel=[];$('#tInfo').textContent='';$('#tRes').innerHTML='';$('#tBusca').value='';marcaGeneros([]);$('#fLista').value=aba;$('#formTitle').textContent='Adicionar filme';$('#cancelar').classList.add('hide');aplicaLista()}
 $('#cancelar').onclick=limpar;
 $('#salvar').onclick=()=>{
   const titulo=$('#fTitulo').value.trim();
   if(!titulo){alert('Escreva o título do filme.');return}
   const status=$('#fLista').value,visto=status==='visto';
-  const d={titulo,ano:$('#fAno').value.trim(),poster:$('#fPoster').value.trim(),status,generos:[...document.querySelectorAll('#fGeneros input:checked')].map(i=>i.value),
+  const d={titulo,ano:$('#fAno').value.trim(),poster:$('#fPoster').value.trim(),status,tmdbId:tmdbSel,streaming:streamSel,generos:[...document.querySelectorAll('#fGeneros input:checked')].map(i=>i.value),
     nota:visto?+$('#fNota').value:0,data:visto?$('#fData').value:'',resenha:visto?$('#fResenha').value.trim():''};
   if(editId){const f=filmes.find(x=>x.id===editId),mudou=f.status!==status;Object.assign(f,d);
     if(mudou){filmes=[f,...filmes.filter(x=>x!==f)]}}
@@ -211,14 +223,60 @@ $('#salvar').onclick=()=>{
   aba=status;limpar();alterou();
 };
 
+/* Busca no TMDB */
+const IMG='https://image.tmdb.org/t/p/w342';
+const GMAP={28:'Ação',12:'Aventura',16:'Animação',35:'Comédia',80:'Crime',99:'Documentário',18:'Drama',10751:'Família',14:'Fantasia',27:'Terror',10402:'Musical',9648:'Mistério',10749:'Romance',878:'Ficção científica',53:'Suspense',10752:'Guerra',37:'Faroeste'};
+let tmdbSel=null,streamSel=[],achados={};
+async function tmdb(path,params={}){
+  const k=gh().tmdb||'';
+  if(!k)throw new Error('Cadastre a chave do TMDB em "Conexão com o GitHub", mais abaixo.');
+  const u=new URL('https://api.themoviedb.org/3'+path),hd={};
+  if(k.startsWith('eyJ'))hd.Authorization='Bearer '+k;else u.searchParams.set('api_key',k);
+  u.searchParams.set('language','pt-BR');
+  for(const x in params)u.searchParams.set(x,params[x]);
+  const r=await fetch(u,{headers:hd});
+  if(r.status===401)throw new Error('Chave do TMDB inválida. Confira se copiou inteira.');
+  if(!r.ok)throw new Error('Erro ao falar com o TMDB. Tente de novo.');
+  return r.json();
+}
+async function provedores(id){
+  const d=await tmdb(`/movie/${id}/watch/providers`);
+  const br=(d.results||{}).BR||{};
+  return [...new Set((br.flatrate||[]).map(p=>p.provider_name))];
+}
+$('#tBuscar').onclick=async()=>{
+  const q=$('#tBusca').value.trim();if(!q)return;
+  $('#tInfo').textContent='Buscando...';
+  try{
+    const d=await tmdb('/search/movie',{query:q});
+    achados={};d.results.slice(0,8).forEach(m=>achados[m.id]=m);
+    $('#tInfo').textContent=d.results.length?'Clique no filme certo para preencher o formulário.':'Nenhum filme encontrado.';
+    $('#tRes').innerHTML=d.results.slice(0,8).map(m=>`<button type="button" class="ach" data-id="${m.id}">${m.poster_path?`<img src="${IMG+m.poster_path}" alt="">`:''}<span>${esc(m.title)}<small>${esc((m.release_date||'').slice(0,4))}</small></span></button>`).join('');
+  }catch(e){$('#tInfo').textContent=e.message}
+};
+$('#tBusca').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#tBuscar').click()}};
+$('#tRes').addEventListener('click',async e=>{
+  const b=e.target.closest('.ach');if(!b)return;
+  const m=achados[b.dataset.id];if(!m)return;
+  $('#fTitulo').value=m.title;$('#fAno').value=(m.release_date||'').slice(0,4);
+  $('#fPoster').value=m.poster_path?IMG+m.poster_path:'';
+  marcaGeneros([...new Set((m.genre_ids||[]).map(i=>GMAP[i]).filter(Boolean))]);
+  tmdbSel=m.id;streamSel=[];$('#tRes').innerHTML='';
+  $('#tInfo').textContent='Preenchido! Buscando onde assistir...';
+  try{streamSel=await provedores(m.id);
+    $('#tInfo').textContent=streamSel.length?'Preenchido. Onde assistir: '+streamSel.join(', '):'Preenchido. Não achei streaming por assinatura no Brasil.'}
+  catch(x){$('#tInfo').textContent='Preenchido, mas não consegui buscar onde assistir.'}
+});
+
 /* Publicação automática no GitHub */
 const msg=(t,erro)=>{const m=$('#pubMsg');m.textContent=t;m.style.color=erro?'var(--pink)':'var(--mute)'};
 const gh=()=>{try{return JSON.parse(localStorage.getItem('gh'))||{}}catch(e){return{}}};
 const detectar=()=>{const h=location.hostname,p=location.pathname.split('/')[1];return h.endsWith('.github.io')?h.split('.')[0]+'/'+(p||h):''};
-{const c=gh();$('#gRepo').value=c.repo||detectar();$('#gToken').value=c.token||''}
+{const c=gh();$('#gRepo').value=c.repo||detectar();$('#gToken').value=c.token||'';$('#gTmdb').value=c.tmdb||''}
 $('#gSalvar').onclick=()=>{
-  try{localStorage.setItem('gh',JSON.stringify({repo:$('#gRepo').value.trim(),token:$('#gToken').value.trim()}))}catch(e){}
-  msg('Conexão salva neste navegador. Publicando...');publicar();
+  try{localStorage.setItem('gh',JSON.stringify({repo:$('#gRepo').value.trim(),token:$('#gToken').value.trim(),tmdb:$('#gTmdb').value.trim()}))}catch(e){}
+  msg('Conexão salva neste navegador.');
+  if(!$('#pub').classList.contains('hide'))publicar();
 };
 let publicando=false,pendente=false,timer;
 function alterou(){gravar();render();clearTimeout(timer);timer=setTimeout(publicar,600)}
