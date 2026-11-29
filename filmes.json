@@ -1,5 +1,22 @@
 [
   {
+    "id": "mx143kzl",
+    "titulo": "The Cycle",
+    "ano": "2026",
+    "poster": "https://image.tmdb.org/t/p/w342/n5gSNf55KWfDc9hqP4H1KCCSutE.jpg",
+    "status": "quero",
+    "tmdbId": 1290418,
+    "streaming": [],
+    "generos": [
+      "Mistério",
+      "Suspense",
+      "Terror"
+    ],
+    "nota": 0,
+    "data": "",
+    "resenha": ""
+  },
+  {
     "id": "mx143d4e",
     "titulo": "Faça Ela Voltar",
     "ano": "2025",
