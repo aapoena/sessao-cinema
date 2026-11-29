@@ -1,5 +1,24 @@
 [
   {
+    "id": "mx147qfw",
+    "titulo": "Longlegs - Vínculo Mortal",
+    "ano": "2024",
+    "poster": "https://image.tmdb.org/t/p/w342/uURBOrqLFyU8iKODcI3t2Xkbhqs.jpg",
+    "status": "visto",
+    "tmdbId": 1226578,
+    "streaming": [
+      "Diamond Films Amazon Channel"
+    ],
+    "generos": [
+      "Crime",
+      "Mistério",
+      "Terror"
+    ],
+    "nota": 3,
+    "data": "2026-11-28",
+    "resenha": ""
+  },
+  {
     "id": "mx147dd9",
     "titulo": "(A) Fronteira",
     "ano": "2007",
