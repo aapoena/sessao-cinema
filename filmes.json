@@ -1,5 +1,22 @@
 [
   {
+    "id": "mx144x4n",
+    "titulo": "Exhuma",
+    "ano": "2024",
+    "poster": "https://image.tmdb.org/t/p/w342/tw0i3kkmOTjDjGFZTLHKhoeXVvA.jpg",
+    "status": "quero",
+    "tmdbId": 838209,
+    "streaming": [],
+    "generos": [
+      "Mistério",
+      "Suspense",
+      "Terror"
+    ],
+    "nota": 0,
+    "data": "",
+    "resenha": ""
+  },
+  {
     "id": "mx143kzl",
     "titulo": "The Cycle",
     "ano": "2026",
