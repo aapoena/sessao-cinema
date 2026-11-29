@@ -49,6 +49,14 @@ button.del{border-color:var(--pink);color:var(--pink)}
 .editor h2{font-size:1.3rem;margin-bottom:12px}
 .editor label{display:block;font-size:.9rem;color:var(--mute);margin:10px 0 4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips label{margin:0;display:inline-block;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:0;height:0}
+.chips span{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--mute);background:var(--panel)}
+.chips input:checked+span{background:linear-gradient(135deg,var(--deep),var(--neon));color:#fff;border-color:transparent;box-shadow:0 0 12px rgba(194,77,255,.6)}
+.chips input:focus-visible+span{box-shadow:0 0 0 2px rgba(194,77,255,.5),0 0 16px rgba(194,77,255,.5)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.tags span{font-size:.8rem;padding:1px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
 .banner{background:rgba(255,77,225,.12);border:1px solid var(--pink);border-radius:10px;padding:12px;margin:14px 0}
 .hide{display:none}
 footer{margin-top:40px;text-align:center;font-size:.85rem}
@@ -71,6 +79,8 @@ footer a{color:var(--mute)}
       <div><label for="fAno">Ano</label><input id="fAno" inputmode="numeric" maxlength="4"></div>
       <div><label for="fPoster">Link do pôster (opcional)</label><input id="fPoster" placeholder="https://..."></div>
     </div>
+    <label id="lblGen">Gêneros (escolha um ou mais)</label>
+    <div class="chips" id="fGeneros" role="group" aria-labelledby="lblGen"></div>
     <div id="camposVisto">
       <div class="two">
         <div><label for="fNota">Nota</label><select id="fNota"><option value="5">5 estrelas</option><option value="4">4 estrelas</option><option value="3">3 estrelas</option><option value="2">2 estrelas</option><option value="1">1 estrela</option></select></div>
@@ -98,6 +108,7 @@ footer a{color:var(--mute)}
   </div>
   <div class="tools">
     <input id="busca" type="search" placeholder="Buscar por título ou resenha" aria-label="Buscar">
+    <select id="filtroGen" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option></select>
     <select id="ordem" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="nota">Maiores notas</option><option value="az">Ordem alfabética</option></select>
   </div>
   <div id="lista"></div>
@@ -136,8 +147,12 @@ function render(){
   $('#tVisto').textContent=`Vistos (${v})`;$('#tQuero').textContent=`Para ver (${q})`;
   $('#tVisto').classList.toggle('on',aba==='visto');$('#tQuero').classList.toggle('on',aba==='quero');
   $('#ordem').classList.toggle('hide',aba==='quero');
+  const gs=[...new Set(filmes.filter(f=>f.status===aba).flatMap(f=>f.generos||[]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const gf=gs.includes($('#filtroGen').value)?$('#filtroGen').value:'';
+  $('#filtroGen').innerHTML='<option value="">Todos os gêneros</option>'+gs.map(g=>`<option${g===gf?' selected':''}>${esc(g)}</option>`).join('');
+  $('#filtroGen').classList.toggle('hide',!gs.length);
   const qs=$('#busca').value.trim().toLowerCase(),o=$('#ordem').value;
-  let l=filmes.filter(f=>f.status===aba&&(!qs||((f.titulo||'')+' '+(f.resenha||'')).toLowerCase().includes(qs)));
+  let l=filmes.filter(f=>f.status===aba&&(!gf||(f.generos||[]).includes(gf))&&(!qs||((f.titulo||'')+' '+(f.resenha||'')).toLowerCase().includes(qs)));
   if(aba==='visto'&&o==='nota')l=[...l].sort((a,b)=>b.nota-a.nota);
   if(aba==='visto'&&o==='az')l=[...l].sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR'));
   $('#lista').innerHTML=l.length?l.map(f=>{
@@ -147,6 +162,7 @@ function render(){
     <div class="body">
       <h3>${esc(f.titulo)}</h3>
       <div class="meta">${[f.ano,visto&&f.data?'visto em '+dataBR(f.data):''].filter(Boolean).map(esc).join(', ')}</div>
+      ${(f.generos||[]).length?`<div class="tags">${f.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}
       ${visto?estrelas(+f.nota||0)+`<p class="rev ${longa?'cut':''}">${esc(f.resenha)}</p>`:''}
       <div class="acts">
         ${longa&&visto?'<button class="sm" data-a="mais">Ler resenha completa</button>':''}
@@ -155,16 +171,19 @@ function render(){
       </div>
     </div></article>`}).join(''):`<p class="empty">${filmes.some(f=>f.status===aba)?'Nenhum filme encontrado para essa busca.':aba==='visto'?'Ainda não há filmes por aqui.':'A fila está vazia.'}</p>`;
 }
-$('#busca').oninput=render;$('#ordem').onchange=render;
+$('#busca').oninput=render;$('#ordem').onchange=render;$('#filtroGen').onchange=render;
 $('#tVisto').onclick=()=>{aba='visto';render()};
 $('#tQuero').onclick=()=>{aba='quero';render()};
 
+const GENEROS=['Ação','Animação','Aventura','Biografia','Comédia','Crime','Documentário','Drama','Fantasia','Faroeste','Ficção científica','Guerra','Musical','Mistério','Romance','Suspense','Terror'];
+$('#fGeneros').innerHTML=GENEROS.map(g=>`<label><input type="checkbox" value="${g}"><span>${g}</span></label>`).join('');
+const marcaGeneros=l=>document.querySelectorAll('#fGeneros input').forEach(i=>i.checked=l.includes(i.value));
 function aplicaLista(){$('#camposVisto').classList.toggle('hide',$('#fLista').value!=='visto')}
 $('#fLista').onchange=aplicaLista;
 
 function abreForm(f,titulo){
   editId=f.id;$('#fLista').value=f.status;$('#fTitulo').value=f.titulo;$('#fAno').value=f.ano||'';$('#fPoster').value=f.poster||'';
-  $('#fNota').value=f.nota||5;$('#fData').value=f.data||hoje();$('#fResenha').value=f.resenha||'';
+  $('#fNota').value=f.nota||5;$('#fData').value=f.data||hoje();$('#fResenha').value=f.resenha||'';marcaGeneros(f.generos||[]);
   $('#formTitle').textContent=titulo;$('#cancelar').classList.remove('hide');aplicaLista();
   $('#editor').scrollIntoView({behavior:'smooth'});
 }
@@ -178,13 +197,13 @@ $('#lista').addEventListener('click',e=>{
 });
 
 function limpar(){editId=null;['fTitulo','fAno','fPoster','fResenha'].forEach(i=>$('#'+i).value='');$('#fNota').value='5';$('#fData').value=hoje();
-  $('#fLista').value=aba;$('#formTitle').textContent='Adicionar filme';$('#cancelar').classList.add('hide');aplicaLista()}
+  marcaGeneros([]);$('#fLista').value=aba;$('#formTitle').textContent='Adicionar filme';$('#cancelar').classList.add('hide');aplicaLista()}
 $('#cancelar').onclick=limpar;
 $('#salvar').onclick=()=>{
   const titulo=$('#fTitulo').value.trim();
   if(!titulo){alert('Escreva o título do filme.');return}
   const status=$('#fLista').value,visto=status==='visto';
-  const d={titulo,ano:$('#fAno').value.trim(),poster:$('#fPoster').value.trim(),status,
+  const d={titulo,ano:$('#fAno').value.trim(),poster:$('#fPoster').value.trim(),status,generos:[...document.querySelectorAll('#fGeneros input:checked')].map(i=>i.value),
     nota:visto?+$('#fNota').value:0,data:visto?$('#fData').value:'',resenha:visto?$('#fResenha').value.trim():''};
   if(editId){const f=filmes.find(x=>x.id===editId),mudou=f.status!==status;Object.assign(f,d);
     if(mudou){filmes=[f,...filmes.filter(x=>x!==f)]}}
