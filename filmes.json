@@ -1,5 +1,27 @@
 [
   {
+    "id": "mx1rjz19",
+    "titulo": "O Exorcismo de Emily Rose",
+    "ano": "2005",
+    "poster": "https://image.tmdb.org/t/p/w342/hbPFIhXkkpJDWRvbn8v8WetU3tw.jpg",
+    "status": "quero",
+    "tmdbId": 8643,
+    "streaming": [
+      "HBO Max",
+      "HBO Max Amazon Channel",
+      "Sony One Amazon Channel"
+    ],
+    "generos": [
+      "Crime",
+      "Drama",
+      "Suspense",
+      "Terror"
+    ],
+    "nota": 0,
+    "data": "",
+    "resenha": ""
+  },
+  {
     "id": "mx1rjpr6",
     "titulo": "Fale Comigo",
     "ano": "2023",
