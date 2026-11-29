@@ -4,7 +4,7 @@
     "titulo": "The Medium",
     "ano": "1951",
     "poster": "https://image.tmdb.org/t/p/w342/iSpPNELvcjmS2qZgwSOU0Q7am1q.jpg",
-    "status": "visto",
+    "status": "quero",
     "tmdbId": 194290,
     "streaming": [],
     "generos": [
@@ -12,8 +12,8 @@
       "Musical",
       "Terror"
     ],
-    "nota": 5,
-    "data": "2026-11-28",
+    "nota": 0,
+    "data": "",
     "resenha": ""
   },
   {
