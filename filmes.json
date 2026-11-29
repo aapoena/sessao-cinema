@@ -1,5 +1,23 @@
 [
   {
+    "id": "mx148myp",
+    "titulo": "Marcas da Maldição",
+    "ano": "2022",
+    "poster": "https://image.tmdb.org/t/p/w342/vH1mATeErz4XP6auW7O0DLXJxpp.jpg",
+    "status": "visto",
+    "tmdbId": 864370,
+    "streaming": [
+      "Netflix",
+      "Netflix Standard with Ads"
+    ],
+    "generos": [
+      "Terror"
+    ],
+    "nota": 3,
+    "data": "2026-11-28",
+    "resenha": ""
+  },
+  {
     "id": "mx147qfw",
     "titulo": "Longlegs - Vínculo Mortal",
     "ano": "2024",
