@@ -1,5 +1,22 @@
 [
   {
+    "id": "mx149277",
+    "titulo": "The Medium",
+    "ano": "1951",
+    "poster": "https://image.tmdb.org/t/p/w342/iSpPNELvcjmS2qZgwSOU0Q7am1q.jpg",
+    "status": "visto",
+    "tmdbId": 194290,
+    "streaming": [],
+    "generos": [
+      "Drama",
+      "Musical",
+      "Terror"
+    ],
+    "nota": 5,
+    "data": "2026-11-28",
+    "resenha": ""
+  },
+  {
     "id": "mx148myp",
     "titulo": "Marcas da Maldição",
     "ano": "2022",
