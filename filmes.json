@@ -27,24 +27,5 @@
     "nota": 0,
     "data": "",
     "resenha": ""
-  },
-  {
-    "id": "mx11vaz9",
-    "titulo": "A Freira",
-    "ano": "2018",
-    "poster": "https://image.tmdb.org/t/p/w342/8RkHWJFDuzm0mrsJUxTbPTnsPe7.jpg",
-    "status": "visto",
-    "nota": 3,
-    "data": "2026-04-14",
-    "resenha": "A freira é o típico filme de terror que causa um grande impacto quando assistido pela primeira vez, mas que vira quase que uma comédia quando se repete.\nO filme nos apresenta a história de Frenchie, um jovem que está sendo possuído pelo espírito maligno há anos. Durante a trama, Ed e Lorraine investigam o caso, e Lorraine com suas habilidades sensitivas descobre o nome do espírito, fazendo com que haja a possibilidade de exorcizá-lo.",
-    "tmdbId": 439079,
-    "streaming": [
-      "HBO Max",
-      "HBO Max Amazon Channel",
-      "Universal+ Amazon Channel"
-    ],
-    "generos": [
-      "Terror"
-    ]
   }
 ]
