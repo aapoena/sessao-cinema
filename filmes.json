@@ -1,5 +1,24 @@
 [
   {
+    "id": "mx138oal",
+    "titulo": "Annabelle 2: A Criação do Mal",
+    "ano": "2017",
+    "poster": "https://image.tmdb.org/t/p/w342/AtlcH0f8mEQGKVIBSgV4GgkTZMr.jpg",
+    "status": "visto",
+    "tmdbId": 396422,
+    "streaming": [
+      "HBO Max",
+      "Claro tv+",
+      "HBO Max Amazon Channel"
+    ],
+    "generos": [
+      "Terror"
+    ],
+    "nota": 5,
+    "data": "2026-11-28",
+    "resenha": ""
+  },
+  {
     "id": "mx1248d0",
     "titulo": "As Apimentadas: Torça ou Morra",
     "ano": "2022",
