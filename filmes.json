@@ -1,5 +1,26 @@
 [
   {
+    "id": "mx1rkxtw",
+    "titulo": "Hereditário",
+    "ano": "2018",
+    "poster": "https://image.tmdb.org/t/p/w342/x9tUYQj6WrdVwoKimSdoMzkDABS.jpg",
+    "status": "quero",
+    "tmdbId": 493922,
+    "streaming": [
+      "Amazon Prime Video",
+      "Amazon Prime Video with Ads",
+      "Diamond Films Amazon Channel"
+    ],
+    "generos": [
+      "Mistério",
+      "Suspense",
+      "Terror"
+    ],
+    "nota": 0,
+    "data": "",
+    "resenha": ""
+  },
+  {
     "id": "mx1rklyt",
     "titulo": "Sorria 2",
     "ano": "2024",
